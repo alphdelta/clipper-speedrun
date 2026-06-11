@@ -1059,5 +1059,256 @@
     "caltrain",
     "vta"
   ],
-  "route_miles": 224.1
+  "route_miles": 224.1,
+  "schedule_order": [
+    "santarosa",
+    "smart",
+    "petaluma",
+    "sonomacounty",
+    "vine",
+    "vacaville",
+    "fast",
+    "soltrans",
+    "westcat",
+    "ggtransit",
+    "marin",
+    "ggferry",
+    "muni",
+    "sfbayferry",
+    "bart",
+    "actransit",
+    "unioncity",
+    "dumbarton",
+    "countyconnection",
+    "tridelta",
+    "wheels",
+    "samtrans",
+    "caltrain",
+    "vta"
+  ],
+  "schedule": {
+    "santarosa": {
+      "n": 1,
+      "route": "2",
+      "depart": "05:30",
+      "arrive": "05:31",
+      "board": "Transit Mall North Bays",
+      "alight": "3rd St at Morgan St",
+      "last_trip": "19:45"
+    },
+    "smart": {
+      "n": 2,
+      "route": "SMART",
+      "depart": "06:08",
+      "arrive": "06:13",
+      "board": "SMART Petaluma Downtown",
+      "alight": "SMART Petaluma North",
+      "last_trip": "22:40"
+    },
+    "petaluma": {
+      "n": 3,
+      "route": "2",
+      "depart": "06:30",
+      "arrive": "06:32",
+      "board": "Safeway Eastside Transit Center (Washington Square)",
+      "alight": "Mcdowell and Community Center",
+      "last_trip": "20:00"
+    },
+    "sonomacounty": {
+      "n": 4,
+      "route": "30",
+      "depart": "07:00",
+      "arrive": "07:00",
+      "board": "Sonoma Plaza",
+      "alight": "Broadway & Maple St",
+      "last_trip": "21:10"
+    },
+    "vine": {
+      "n": 5,
+      "route": "A",
+      "depart": "07:30",
+      "arrive": "07:35",
+      "board": "Soscol Gateway Transit Ctr",
+      "alight": "Soscol Ave at Imperial Way",
+      "last_trip": "21:27"
+    },
+    "vacaville": {
+      "n": 6,
+      "route": "6",
+      "depart": "08:24",
+      "arrive": "08:26",
+      "board": "Vacaville Transit Plaza",
+      "alight": "Mason St. at Merchant St.",
+      "last_trip": "18:54"
+    },
+    "fast": {
+      "n": 7,
+      "route": "1",
+      "depart": "09:00",
+      "arrive": "09:07",
+      "board": "Fairfield Transportation Center",
+      "alight": "Kentucky St & Taylor St (Fairfield Civic Center)",
+      "last_trip": "19:00"
+    },
+    "soltrans": {
+      "n": 8,
+      "route": "R",
+      "depart": "09:57",
+      "arrive": "10:00",
+      "board": "Vallejo Transit Center (VTC West)",
+      "alight": "Curtola Pkwy & Napa St",
+      "last_trip": "23:32"
+    },
+    "westcat": {
+      "n": 9,
+      "route": "12",
+      "depart": "10:28",
+      "arrive": "10:31",
+      "board": "Hercules Transit Center",
+      "alight": "Refugio Valley and Pheasant Dr",
+      "last_trip": "22:58"
+    },
+    "ggtransit": {
+      "n": 10,
+      "route": "101",
+      "depart": "11:30",
+      "arrive": "11:46",
+      "board": "San Rafael Transit Center-Platform A",
+      "alight": "Golden Gate Bridge Toll Plaza",
+      "last_trip": "23:30"
+    },
+    "marin": {
+      "n": 11,
+      "route": "57",
+      "depart": "12:23",
+      "arrive": "12:25",
+      "board": "3rd St & Grand Ave",
+      "alight": "San Rafael Transit Center-Platform C",
+      "last_trip": "26:23"
+    },
+    "ggferry": {
+      "n": 12,
+      "route": "LSSF",
+      "depart": "13:00",
+      "arrive": "13:35",
+      "board": "Larkspur",
+      "alight": "San Francisco-Gate C",
+      "last_trip": "19:15"
+    },
+    "muni": {
+      "n": 13,
+      "route": "38",
+      "depart": "13:46",
+      "arrive": "13:48",
+      "board": "Beale St & Mission St",
+      "alight": "Transit Center Bay D",
+      "last_trip": "29:50"
+    },
+    "sfbayferry": {
+      "n": 14,
+      "route": "SEA",
+      "depart": "14:30",
+      "arrive": "14:50",
+      "board": "San Francisco Ferry Building Gate F",
+      "alight": "Alameda Seaplane Lagoon Ferry Terminal",
+      "last_trip": "22:30"
+    },
+    "bart": {
+      "n": 15,
+      "route": "Yellow-S",
+      "depart": "15:04",
+      "arrive": "15:10",
+      "board": "West Oakland",
+      "alight": "Embarcadero",
+      "last_trip": "25:03"
+    },
+    "actransit": {
+      "n": 16,
+      "route": "51A",
+      "depart": "15:35",
+      "arrive": "15:37",
+      "board": "Broadway & 17th St (19th St BART)",
+      "alight": "Broadway & 12th St (12th St BART)",
+      "last_trip": "26:04"
+    },
+    "unioncity": {
+      "n": 17,
+      "route": "5",
+      "depart": "16:30",
+      "arrive": "16:31",
+      "board": "Decoto Rd & Union Square",
+      "alight": "Union City BART Stop 5",
+      "last_trip": "22:40"
+    },
+    "dumbarton": {
+      "n": 18,
+      "route": "DB1",
+      "depart": "16:49",
+      "arrive": "16:50",
+      "board": "Decoto Rd & Meyers Dr",
+      "alight": "Decoto Rd & Alvarado-Niles Rd",
+      "last_trip": "18:42"
+    },
+    "countyconnection": {
+      "n": 19,
+      "route": "7",
+      "depart": "17:52",
+      "arrive": "17:53",
+      "board": "Treat Blvd and Jones Rd and Cherry Ln",
+      "alight": "Treat Blvd and Candelero Dr",
+      "last_trip": "21:08"
+    },
+    "tridelta": {
+      "n": 20,
+      "route": "370",
+      "depart": "19:00",
+      "arrive": "19:03",
+      "board": "Antioch BART",
+      "alight": "Hillcrest Ave & Arzate Ln",
+      "last_trip": "24:00"
+    },
+    "wheels": {
+      "n": 21,
+      "route": "30R",
+      "depart": "19:58",
+      "arrive": "20:03",
+      "board": "Dublin/Pleasanton BART",
+      "alight": "Dublin Blvd & Dublin Ct WB",
+      "last_trip": "23:05"
+    },
+    "samtrans": {
+      "n": 22,
+      "route": "ECR",
+      "depart": "21:05",
+      "arrive": "21:06",
+      "board": "El Camino Real & Oak Grove Ave-Burlingame",
+      "alight": "El Camino Real & Burlingame Ave",
+      "last_trip": "27:38"
+    },
+    "caltrain": {
+      "n": 23,
+      "route": "Local Weekday",
+      "depart": "21:55",
+      "arrive": "21:58",
+      "board": "Palo Alto Caltrain Station Northbound",
+      "alight": "Menlo Park Caltrain Station Northbound",
+      "last_trip": "23:57"
+    },
+    "vta": {
+      "n": 24,
+      "route": "Rapid 500",
+      "depart": "22:43",
+      "arrive": "22:49",
+      "board": "Santa Clara & 5th",
+      "alight": "San Jose Diridon (Bay 12)",
+      "last_trip": "26:22"
+    }
+  },
+  "schedule_meta": {
+    "date": "2026-06-10",
+    "dow": "Wednesday",
+    "start": "05:30",
+    "end": "22:49",
+    "elapsed_h": 17.32
+  }
 }
