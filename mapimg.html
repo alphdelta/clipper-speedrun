@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<style>html,body,#map{margin:0;height:100vh;width:100vw;background:#0b0f14}</style>
+</head><body>
+<div id="map"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="data.js"></script>
+<script>
+const D=window.DATA;
+const byId=Object.fromEntries(D.agencies.map(a=>[a.id,a]));
+const order=D.schedule_order||D.route_order;
+const sched=D.schedule||{};
+const map=L.map('map',{zoomControl:false,attributionControl:false});
+L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{maxZoom:19}).addTo(map);
+D.agencies.forEach(a=>L.polygon(a.area,{color:a.color,weight:1.5,fillColor:a.color,fillOpacity:0.20}).addTo(map));
+const pts=order.map(id=>byId[id].hub);
+L.polyline(pts,{color:'#2ea0ff',weight:3,opacity:.9,dashArray:'1,7',lineCap:'round'}).addTo(map);
+order.forEach((id,i)=>{const a=byId[id];
+ L.marker(a.hub,{icon:L.divIcon({className:'',html:`<div style="background:${a.color};width:24px;height:24px;border-radius:50%;border:2px solid #fff;color:#06121f;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:11px;box-shadow:0 1px 4px rgba(0,0,0,.5)">${i+1}</div>`,iconSize:[24,24],iconAnchor:[12,12]})}).addTo(map);});
+map.fitBounds(L.latLngBounds(pts).pad(0.12));
+window.__ready=false;
+let n=0;map.on('load',()=>{});
+setTimeout(()=>{window.__ready=true;document.title='READY';},2600);
+</script>
+</body></html>
