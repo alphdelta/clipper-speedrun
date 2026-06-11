@@ -1,3 +1,7 @@
+# GTFS feeds (large, fetched fresh via validate/fetch_gtfs.py)
+gtfs511/
+gtfs/
+*.pkl
 __pycache__/
 *.pyc
 .DS_Store

@@ -40,11 +40,11 @@
   <div id="sidebar">
     <header>
       <h1>🚇 Bay Area Clipper Speedrun</h1>
-      <p>All <b>24</b> transit agencies that accept Clipper — coverage map + the optimal one-pass route to ride every one within 24 hours.</p>
+      <p>All <b>24</b> transit agencies that accept Clipper — coverage map + the <b>timetable-validated</b> one-pass route to ride every one in a single day.</p>
       <div class="stats">
         <div class="stat"><b id="stat-agencies">24</b><span>agencies</span></div>
         <div class="stat"><b id="stat-miles">—</b><span>route miles*</span></div>
-        <div class="stat"><b>24h</b><span>target</span></div>
+        <div class="stat"><b id="stat-elapsed">24h</b><span id="stat-elapsed-label">target</span></div>
       </div>
     </header>
     <div class="controls">
@@ -53,7 +53,7 @@
       <div class="btn" id="btn-fit">Fit all</div>
     </div>
     <div id="list"></div>
-    <footer>*Straight-line great-circle length of the optimal visiting order (actual riding distance is longer). Start anytime — a weekday gives the most service.</footer>
+    <footer id="foot">*Straight-line great-circle length of the optimal visiting order (actual riding distance is longer). Start anytime — a weekday gives the most service.</footer>
   </div>
   <div id="map"></div>
 </div>
@@ -62,9 +62,22 @@
 <script>
 const D = window.DATA;
 const byId = Object.fromEntries(D.agencies.map(a => [a.id, a]));
-const order = D.route_order;
+const order = D.schedule_order || D.route_order;
+const sched = D.schedule || {};
+const meta = D.schedule_meta || null;
 const rank = Object.fromEntries(order.map((id, i) => [id, i + 1]));
 document.getElementById('stat-miles').textContent = D.route_miles;
+if (meta) {
+  document.getElementById('stat-elapsed').textContent = meta.elapsed_h + 'h';
+  document.getElementById('stat-elapsed-label').textContent = 'elapsed';
+  document.getElementById('foot').innerHTML =
+    `*Straight-line great-circle length. Schedule validated against live GTFS for <b>${meta.dow} ${meta.date}</b>: start <b>${meta.start}</b> → finish <b>${meta.end}</b>. Each agency shows its real departure→arrival and that agency's last trip of the day.`;
+}
+const schedLine = id => {
+  const s = sched[id];
+  if (!s) return '';
+  return `<br><b>${s.depart}→${s.arrive}</b> · rt ${s.route} <span style="color:#888">(last trip ${s.last_trip})</span>`;
+};
 
 const map = L.map('map', { zoomControl: true }).setView([38.05, -122.35], 9);
 L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
@@ -95,7 +108,7 @@ order.forEach((id, i) => {
       className:'', html:`<div style="background:${a.color};width:26px;height:26px;border-radius:50%;border:2px solid #fff;color:#06121f;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:12px;box-shadow:0 1px 4px rgba(0,0,0,.5)">${i+1}</div>`,
       iconSize:[26,26], iconAnchor:[13,13]
     })
-  }).bindPopup(`<b>${i+1}. ${a.name}</b><br>Board at: <b>${a.hub_name}</b><br><span style="color:#555">${a.full}</span><br>${a.note}`);
+  }).bindPopup(`<b>${i+1}. ${a.name}</b>${schedLine(id)}<br>Board at: <b>${(sched[id]&&sched[id].board)||a.hub_name}</b><br><span style="color:#555">${a.full}</span><br>${a.note}`);
   m.addTo(routeLayer);
   markerById[id] = m;
 });
@@ -110,7 +123,8 @@ order.forEach((id, i) => {
     <div class="num" style="background:${a.color}">${i+1}</div>
     <div class="meta">
       <h3><span class="legend-swatch" style="background:${a.color}"></span>${a.name}</h3>
-      <div class="region">${a.region} · board at ${a.hub_name}</div>
+      <div class="region">${a.region} · board at ${(sched[id]&&sched[id].board)||a.hub_name}</div>
+      ${sched[id]?`<div class="region" style="color:#2ea0ff">${sched[id].depart}→${sched[id].arrive} · rt ${sched[id].route} · last ${sched[id].last_trip}</div>`:''}
       <div class="note">${a.note}</div>
     </div>`;
   div.onclick = () => {

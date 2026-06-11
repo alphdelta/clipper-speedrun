@@ -58,6 +58,29 @@ out = {
     "route_order": [AGENCIES[i]["id"] for i in best_order],
     "route_miles": round(best_len, 1),
 }
+
+# Merge the timetable-validated schedule (from validate/ pipeline) if present,
+# so the map can show the real-GTFS order and per-agency departure/arrival times.
+try:
+    with open("itinerary.json") as f:
+        it = json.load(f)
+    out["schedule_order"] = [leg["id"] for leg in it["legs"]]
+    out["schedule"] = {
+        leg["id"]: {
+            "n": leg["n"], "route": leg["route"], "depart": leg["depart"],
+            "arrive": leg["arrive"], "board": leg["board"], "alight": leg["alight"],
+            "last_trip": leg["last_trip"],
+        }
+        for leg in it["legs"]
+    }
+    out["schedule_meta"] = {
+        "date": it["date"], "dow": it["dow"], "start": it["start"],
+        "end": it["end"], "elapsed_h": it["makespan_h"],
+    }
+    print(f"Merged validated schedule: {it['dow']} {it['date']} "
+          f"{it['start']}->{it['end']} ({it['makespan_h']} h)")
+except FileNotFoundError:
+    print("No itinerary.json found — emitting distance-optimal order only.")
 with open("data.json", "w") as f:
     json.dump(out, f, indent=2)
 with open("data.js", "w") as f:
