@@ -1,0 +1,122 @@
+{
+  "zones": [
+    {
+      "zone": "North Bay",
+      "agencies": "Santa Rosa CityBus, Petaluma Transit, Sonoma County Transit, SMART",
+      "degree": 1,
+      "parity": "odd",
+      "role": "endpoint"
+    },
+    {
+      "zone": "Marin",
+      "agencies": "Golden Gate Transit, Marin Transit, Golden Gate Ferry",
+      "degree": 2,
+      "parity": "even",
+      "role": "pass-through"
+    },
+    {
+      "zone": "San Francisco",
+      "agencies": "Muni, SF Bay Ferry",
+      "degree": 8,
+      "parity": "even",
+      "role": "pass-through"
+    },
+    {
+      "zone": "Solano",
+      "agencies": "Napa Valley VINE, SolTrans, FAST, Vacaville City Coach",
+      "degree": 2,
+      "parity": "even",
+      "role": "pass-through"
+    },
+    {
+      "zone": "West Contra Costa",
+      "agencies": "WestCAT",
+      "degree": 4,
+      "parity": "even",
+      "role": "pass-through"
+    },
+    {
+      "zone": "Oakland/East Bay",
+      "agencies": "AC Transit, BART",
+      "degree": 8,
+      "parity": "even",
+      "role": "pass-through"
+    },
+    {
+      "zone": "Diablo Valley",
+      "agencies": "County Connection, Tri Delta Transit, Wheels (LAVTA)",
+      "degree": 2,
+      "parity": "even",
+      "role": "pass-through"
+    },
+    {
+      "zone": "Peninsula/South Bay",
+      "agencies": "SamTrans, Caltrain, VTA, Dumbarton Express, Union City Transit",
+      "degree": 3,
+      "parity": "odd",
+      "role": "endpoint"
+    }
+  ],
+  "boundary_sequence": [
+    [
+      "North Bay",
+      "Marin"
+    ],
+    [
+      "Marin",
+      "San Francisco"
+    ],
+    [
+      "San Francisco",
+      "Oakland/East Bay"
+    ],
+    [
+      "Oakland/East Bay",
+      "San Francisco"
+    ],
+    [
+      "San Francisco",
+      "West Contra Costa"
+    ],
+    [
+      "West Contra Costa",
+      "Solano"
+    ],
+    [
+      "Solano",
+      "Diablo Valley"
+    ],
+    [
+      "Diablo Valley",
+      "Oakland/East Bay"
+    ],
+    [
+      "Oakland/East Bay",
+      "West Contra Costa"
+    ],
+    [
+      "West Contra Costa",
+      "Oakland/East Bay"
+    ],
+    [
+      "Oakland/East Bay",
+      "San Francisco"
+    ],
+    [
+      "San Francisco",
+      "Peninsula/South Bay"
+    ],
+    [
+      "Peninsula/South Bay",
+      "San Francisco"
+    ],
+    [
+      "San Francisco",
+      "Oakland/East Bay"
+    ],
+    [
+      "Oakland/East Bay",
+      "Peninsula/South Bay"
+    ]
+  ]
+}

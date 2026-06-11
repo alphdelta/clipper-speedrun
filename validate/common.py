@@ -13,6 +13,11 @@ def t2m(t):
 def hhmm(m):
     if m is None:return'--'
     h=int(m//60)%48;mm=int(round(m%60));return f"{h:02d}:{mm:02d}"
+def dt(m):
+    if m is None:return'--'
+    day=int(m//1440)+1;tod=m%1440;h=int(tod//60);mm=int(round(tod%60))
+    if mm==60:h+=1;mm=0
+    return f"D{day} {h:02d}:{mm:02d}"
 def active(zf):
     a=set();nm=zf.namelist()
     if 'calendar.txt' in nm:

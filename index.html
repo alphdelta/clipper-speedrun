@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Bay Area Clipper Speedrun — 24 Agencies in 24 Hours</title>
+<title>Bay Area Clipper Speedrun — 24 Agencies, Pure Transit</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <style>
   :root { --bg:#0e1116; --panel:#161b22; --ink:#e6edf3; --muted:#9aa7b4; --accent:#2ea0ff; }
@@ -40,20 +40,20 @@
   <div id="sidebar">
     <header>
       <h1>🚇 Bay Area Clipper Speedrun</h1>
-      <p>All <b>24</b> transit agencies that accept Clipper — coverage map + the <b>timetable-validated</b> one-pass route to ride every one in a single day.</p>
+      <p>All <b>24</b> Clipper agencies in one <b>continuous pure-transit</b> journey (no car). Every qualifying ride is a real single-agency hop between two hubs; connectors are real repositioning rides. <b>GTFS-validated.</b></p>
       <div class="stats">
         <div class="stat"><b id="stat-agencies">24</b><span>agencies</span></div>
-        <div class="stat"><b id="stat-miles">—</b><span>route miles*</span></div>
+        <div class="stat"><b id="stat-steps">38</b><span>real legs</span></div>
         <div class="stat"><b id="stat-elapsed">24h</b><span id="stat-elapsed-label">target</span></div>
       </div>
     </header>
     <div class="controls">
-      <div class="btn active" id="btn-coverage">Coverage</div>
+      <div class="btn" id="btn-coverage">Coverage</div>
       <div class="btn active" id="btn-route">Route</div>
       <div class="btn" id="btn-fit">Fit all</div>
     </div>
     <div id="list"></div>
-    <footer id="foot">*Straight-line great-circle length of the optimal visiting order (actual riding distance is longer). Start anytime — a weekday gives the most service.</footer>
+    <footer id="foot">Continuous pure-transit route validated against live GTFS. Solid blue = qualifying agency ride; dashed grey = connector repositioning ride.</footer>
   </div>
   <div id="map"></div>
 </div>
@@ -66,17 +66,20 @@ const order = D.schedule_order || D.route_order;
 const sched = D.schedule || {};
 const meta = D.schedule_meta || null;
 const rank = Object.fromEntries(order.map((id, i) => [id, i + 1]));
-document.getElementById('stat-miles').textContent = D.route_miles;
+const HUBS = D.hubs || {};
+const PATH = D.hub_path || [];
+document.getElementById('stat-steps').textContent = PATH.length;
 if (meta) {
   document.getElementById('stat-elapsed').textContent = meta.elapsed_h + 'h';
   document.getElementById('stat-elapsed-label').textContent = 'elapsed';
   document.getElementById('foot').innerHTML =
-    `*Straight-line great-circle length. Schedule validated against live GTFS for <b>${meta.dow} ${meta.date}</b>: start <b>${meta.start}</b> → finish <b>${meta.end}</b>. Each agency shows its real departure→arrival and that agency's last trip of the day.`;
+    `Continuous pure-transit route validated against live GTFS (<b>${meta.dow} ${meta.date}</b>): start <b>${meta.start}</b> → finish <b>${meta.end}</b>, <b>${meta.elapsed_h} h</b>. Solid blue = qualifying agency ride; dashed grey = connector.`;
 }
 const schedLine = id => {
   const s = sched[id];
   if (!s) return '';
-  return `<br><b>${s.depart}→${s.arrive}</b> · rt ${s.route} <span style="color:#888">(last trip ${s.last_trip})</span>`;
+  const kind = s.kind === 'outback' ? ' · 1-stop out-and-back' : '';
+  return `<br><b>${s.depart}→${s.arrive}</b> · rt ${s.route}<br><span style="color:#888">${s.board} → ${s.alight}${kind}</span>`;
 };
 
 const map = L.map('map', { zoomControl: true }).setView([38.05, -122.35], 9);
@@ -89,7 +92,7 @@ const routeLayer = L.layerGroup().addTo(map);
 const polyById = {};
 const markerById = {};
 
-// coverage polygons + hub markers
+// coverage polygons (hidden by default; toggle on with the Coverage button)
 D.agencies.forEach(a => {
   const poly = L.polygon(a.area, {
     color: a.color, weight: 1.5, fillColor: a.color, fillOpacity: 0.22
@@ -97,18 +100,32 @@ D.agencies.forEach(a => {
   poly.addTo(coverageLayer);
   polyById[a.id] = poly;
 });
+map.removeLayer(coverageLayer);
 
-// route polyline (in optimal order) + numbered markers
-const linePts = order.map(id => byId[id].hub);
-L.polyline(linePts, { color:'#2ea0ff', weight:3, opacity:.9, dashArray:'1,7', lineCap:'round' }).addTo(routeLayer);
+// continuous hub path: one polyline segment per timeline step
+// (qualifying = solid blue, connector = dashed grey)
+PATH.forEach(seg => {
+  const A = HUBS[seg.from], B = HUBS[seg.to];
+  if (!A || !B || (seg.from === seg.to)) return; // out-and-backs render as the hub marker
+  const qual = seg.role === 'qualify';
+  L.polyline([A, B], {
+    color: qual ? '#2ea0ff' : '#7b8794',
+    weight: qual ? 4 : 2,
+    opacity: qual ? 0.95 : 0.6,
+    dashArray: qual ? null : '4,6', lineCap:'round'
+  }).bindPopup(`<b>${qual?'▶ qualify':'· connect'}: ${seg.agency}</b> · rt ${seg.route}<br>${seg.from} → ${seg.to}<br><b>${seg.dep}→${seg.arr}</b>`).addTo(routeLayer);
+});
+// numbered markers at each qualifying agency's hub
 order.forEach((id, i) => {
   const a = byId[id];
-  const m = L.marker(a.hub, {
+  const s = sched[id];
+  const hub = (s && HUBS[s.alight]) || (s && HUBS[s.board]) || a.hub;
+  const m = L.marker(hub, {
     icon: L.divIcon({
       className:'', html:`<div style="background:${a.color};width:26px;height:26px;border-radius:50%;border:2px solid #fff;color:#06121f;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:12px;box-shadow:0 1px 4px rgba(0,0,0,.5)">${i+1}</div>`,
       iconSize:[26,26], iconAnchor:[13,13]
     })
-  }).bindPopup(`<b>${i+1}. ${a.name}</b>${schedLine(id)}<br>Board at: <b>${(sched[id]&&sched[id].board)||a.hub_name}</b><br><span style="color:#555">${a.full}</span><br>${a.note}`);
+  }).bindPopup(`<b>${i+1}. ${a.name}</b>${schedLine(id)}<br><span style="color:#555">${a.full}</span><br>${a.note}`);
   m.addTo(routeLayer);
   markerById[id] = m;
 });
@@ -124,14 +141,16 @@ order.forEach((id, i) => {
     <div class="meta">
       <h3><span class="legend-swatch" style="background:${a.color}"></span>${a.name}</h3>
       <div class="region">${a.region} · board at ${(sched[id]&&sched[id].board)||a.hub_name}</div>
-      ${sched[id]?`<div class="region" style="color:#2ea0ff">${sched[id].depart}→${sched[id].arrive} · rt ${sched[id].route} · last ${sched[id].last_trip}</div>`:''}
+      ${sched[id]?`<div class="region" style="color:#2ea0ff">${sched[id].depart}→${sched[id].arrive} · rt ${sched[id].route} · ${sched[id].board}→${sched[id].alight}${sched[id].kind==='outback'?' (out-and-back)':''}</div>`:''}
       <div class="note">${a.note}</div>
     </div>`;
   div.onclick = () => {
-    map.setView(a.hub, 12, { animate:true });
+    const s = sched[id];
+    const hub = (s && HUBS[s.alight]) || (s && HUBS[s.board]) || a.hub;
+    map.setView(hub, 12, { animate:true });
     markerById[id].openPopup();
-    polyById[id].setStyle({ fillOpacity:0.5, weight:3 });
-    setTimeout(()=>polyById[id].setStyle({ fillOpacity:0.22, weight:1.5 }), 1600);
+    if (polyById[id]) { polyById[id].setStyle({ fillOpacity:0.5, weight:3 });
+      setTimeout(()=>polyById[id].setStyle({ fillOpacity:0.22, weight:1.5 }), 1600); }
   };
   list.appendChild(div);
 });

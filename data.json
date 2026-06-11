@@ -1060,255 +1060,775 @@
     "vta"
   ],
   "route_miles": 224.1,
+  "hubs": {
+    "SantaRosa": [
+      38.438,
+      -122.715
+    ],
+    "Petaluma": [
+      38.248,
+      -122.636
+    ],
+    "Novato": [
+      38.105,
+      -122.568
+    ],
+    "SanRafael": [
+      37.974,
+      -122.5315
+    ],
+    "Larkspur": [
+      37.945,
+      -122.5085
+    ],
+    "Sausalito": [
+      37.859,
+      -122.4783
+    ],
+    "SF": [
+      37.793,
+      -122.396
+    ],
+    "SFCaltrain": [
+      37.7766,
+      -122.3949
+    ],
+    "Napa": [
+      38.298,
+      -122.287
+    ],
+    "Fairfield": [
+      38.2637,
+      -122.0586
+    ],
+    "Vacaville": [
+      38.3583,
+      -121.9648
+    ],
+    "Vallejo": [
+      38.1015,
+      -122.265
+    ],
+    "Hercules": [
+      38.015,
+      -122.287
+    ],
+    "ElCerrito": [
+      37.9255,
+      -122.317
+    ],
+    "Richmond": [
+      37.9369,
+      -122.353
+    ],
+    "Oakland": [
+      37.7995,
+      -122.2745
+    ],
+    "Berkeley": [
+      37.87,
+      -122.268
+    ],
+    "SanLeandro": [
+      37.722,
+      -122.161
+    ],
+    "Hayward": [
+      37.67,
+      -122.087
+    ],
+    "Fremont": [
+      37.5575,
+      -121.9765
+    ],
+    "UnionCity": [
+      37.591,
+      -122.0175
+    ],
+    "DalyCity": [
+      37.706,
+      -122.469
+    ],
+    "Millbrae": [
+      37.6,
+      -122.387
+    ],
+    "SanMateo": [
+      37.568,
+      -122.324
+    ],
+    "RedwoodCity": [
+      37.4855,
+      -122.232
+    ],
+    "PaloAlto": [
+      37.4439,
+      -122.165
+    ],
+    "MountainView": [
+      37.3947,
+      -122.076
+    ],
+    "SanJose": [
+      37.334,
+      -121.902
+    ],
+    "WalnutCreek": [
+      37.9057,
+      -122.0679
+    ],
+    "Concord": [
+      37.973,
+      -122.029
+    ],
+    "PleasantHill": [
+      37.928,
+      -122.056
+    ],
+    "Dublin": [
+      37.7016,
+      -121.8997
+    ],
+    "Antioch": [
+      37.9959,
+      -121.781
+    ],
+    "Pittsburg": [
+      38.018,
+      -121.889
+    ]
+  },
   "schedule_order": [
     "santarosa",
     "smart",
-    "petaluma",
     "sonomacounty",
-    "vine",
-    "vacaville",
-    "fast",
-    "soltrans",
-    "westcat",
-    "ggtransit",
+    "petaluma",
     "marin",
     "ggferry",
+    "ggtransit",
     "muni",
     "sfbayferry",
-    "bart",
-    "actransit",
-    "unioncity",
-    "dumbarton",
+    "vine",
+    "soltrans",
+    "fast",
+    "vacaville",
+    "wheels",
     "countyconnection",
     "tridelta",
-    "wheels",
+    "westcat",
+    "actransit",
+    "bart",
     "samtrans",
     "caltrain",
-    "vta"
+    "vta",
+    "dumbarton",
+    "unioncity"
   ],
   "schedule": {
     "santarosa": {
       "n": 1,
-      "route": "2",
-      "depart": "05:30",
-      "arrive": "05:31",
-      "board": "Transit Mall North Bays",
-      "alight": "3rd St at Morgan St",
-      "last_trip": "19:45"
+      "route": "10",
+      "depart": "D1 05:47",
+      "arrive": "D1 05:57",
+      "board": "SantaRosa",
+      "alight": "SantaRosa",
+      "kind": "outback"
     },
     "smart": {
       "n": 2,
       "route": "SMART",
-      "depart": "06:08",
-      "arrive": "06:13",
-      "board": "SMART Petaluma Downtown",
-      "alight": "SMART Petaluma North",
-      "last_trip": "22:40"
-    },
-    "petaluma": {
-      "n": 3,
-      "route": "2",
-      "depart": "06:30",
-      "arrive": "06:32",
-      "board": "Safeway Eastside Transit Center (Washington Square)",
-      "alight": "Mcdowell and Community Center",
-      "last_trip": "20:00"
+      "depart": "D1 06:10",
+      "arrive": "D1 06:35",
+      "board": "SantaRosa",
+      "alight": "Petaluma",
+      "kind": "ride"
     },
     "sonomacounty": {
+      "n": 3,
+      "route": "48X",
+      "depart": "D1 06:45",
+      "arrive": "D1 06:54",
+      "board": "Petaluma",
+      "alight": "Petaluma",
+      "kind": "outback"
+    },
+    "petaluma": {
       "n": 4,
-      "route": "30",
-      "depart": "07:00",
-      "arrive": "07:00",
-      "board": "Sonoma Plaza",
-      "alight": "Broadway & Maple St",
-      "last_trip": "21:10"
-    },
-    "vine": {
-      "n": 5,
-      "route": "A",
-      "depart": "07:30",
-      "arrive": "07:35",
-      "board": "Soscol Gateway Transit Ctr",
-      "alight": "Soscol Ave at Imperial Way",
-      "last_trip": "21:27"
-    },
-    "vacaville": {
-      "n": 6,
-      "route": "6",
-      "depart": "08:24",
-      "arrive": "08:26",
-      "board": "Vacaville Transit Plaza",
-      "alight": "Mason St. at Merchant St.",
-      "last_trip": "18:54"
-    },
-    "fast": {
-      "n": 7,
-      "route": "1",
-      "depart": "09:00",
-      "arrive": "09:07",
-      "board": "Fairfield Transportation Center",
-      "alight": "Kentucky St & Taylor St (Fairfield Civic Center)",
-      "last_trip": "19:00"
-    },
-    "soltrans": {
-      "n": 8,
-      "route": "R",
-      "depart": "09:57",
-      "arrive": "10:00",
-      "board": "Vallejo Transit Center (VTC West)",
-      "alight": "Curtola Pkwy & Napa St",
-      "last_trip": "23:32"
-    },
-    "westcat": {
-      "n": 9,
-      "route": "12",
-      "depart": "10:28",
-      "arrive": "10:31",
-      "board": "Hercules Transit Center",
-      "alight": "Refugio Valley and Pheasant Dr",
-      "last_trip": "22:58"
-    },
-    "ggtransit": {
-      "n": 10,
-      "route": "101",
-      "depart": "11:30",
-      "arrive": "11:46",
-      "board": "San Rafael Transit Center-Platform A",
-      "alight": "Golden Gate Bridge Toll Plaza",
-      "last_trip": "23:30"
+      "route": "2",
+      "depart": "D1 07:02",
+      "arrive": "D1 07:11",
+      "board": "Petaluma",
+      "alight": "Petaluma",
+      "kind": "outback"
     },
     "marin": {
-      "n": 11,
-      "route": "57",
-      "depart": "12:23",
-      "arrive": "12:25",
-      "board": "3rd St & Grand Ave",
-      "alight": "San Rafael Transit Center-Platform C",
-      "last_trip": "26:23"
+      "n": 5,
+      "route": "71",
+      "depart": "D1 08:30",
+      "arrive": "D1 08:34",
+      "board": "SanRafael",
+      "alight": "Larkspur",
+      "kind": "ride"
     },
     "ggferry": {
-      "n": 12,
+      "n": 6,
       "route": "LSSF",
-      "depart": "13:00",
-      "arrive": "13:35",
+      "depart": "D1 08:40",
+      "arrive": "D1 09:15",
       "board": "Larkspur",
-      "alight": "San Francisco-Gate C",
-      "last_trip": "19:15"
+      "alight": "SF",
+      "kind": "ride"
+    },
+    "ggtransit": {
+      "n": 7,
+      "route": "154",
+      "depart": "D1 09:22",
+      "arrive": "D1 09:26",
+      "board": "SF",
+      "alight": "SFCaltrain",
+      "kind": "ride"
     },
     "muni": {
-      "n": 13,
-      "route": "38",
-      "depart": "13:46",
-      "arrive": "13:48",
-      "board": "Beale St & Mission St",
-      "alight": "Transit Center Bay D",
-      "last_trip": "29:50"
+      "n": 8,
+      "route": "15",
+      "depart": "D1 09:32",
+      "arrive": "D1 09:36",
+      "board": "SFCaltrain",
+      "alight": "SF",
+      "kind": "ride"
     },
     "sfbayferry": {
-      "n": 14,
-      "route": "SEA",
-      "depart": "14:30",
-      "arrive": "14:50",
-      "board": "San Francisco Ferry Building Gate F",
-      "alight": "Alameda Seaplane Lagoon Ferry Terminal",
-      "last_trip": "22:30"
+      "n": 9,
+      "route": "OA",
+      "depart": "D1 10:05",
+      "arrive": "D1 10:30",
+      "board": "Oakland",
+      "alight": "SF",
+      "kind": "ride"
     },
-    "bart": {
-      "n": 15,
-      "route": "Yellow-S",
-      "depart": "15:04",
-      "arrive": "15:10",
-      "board": "West Oakland",
-      "alight": "Embarcadero",
-      "last_trip": "25:03"
+    "vine": {
+      "n": 10,
+      "route": "11X",
+      "depart": "D1 12:35",
+      "arrive": "D1 12:47",
+      "board": "Vallejo",
+      "alight": "Vallejo",
+      "kind": "outback"
     },
-    "actransit": {
-      "n": 16,
-      "route": "51A",
-      "depart": "15:35",
-      "arrive": "15:37",
-      "board": "Broadway & 17th St (19th St BART)",
-      "alight": "Broadway & 12th St (12th St BART)",
-      "last_trip": "26:04"
+    "soltrans": {
+      "n": 11,
+      "route": "R",
+      "depart": "D1 13:00",
+      "arrive": "D1 13:36",
+      "board": "Vallejo",
+      "alight": "Fairfield",
+      "kind": "ride"
     },
-    "unioncity": {
-      "n": 17,
-      "route": "5",
-      "depart": "16:30",
-      "arrive": "16:31",
-      "board": "Decoto Rd & Union Square",
-      "alight": "Union City BART Stop 5",
-      "last_trip": "22:40"
+    "fast": {
+      "n": 12,
+      "route": "3",
+      "depart": "D1 13:49",
+      "arrive": "D1 14:12",
+      "board": "Fairfield",
+      "alight": "Fairfield",
+      "kind": "outback"
     },
-    "dumbarton": {
-      "n": 18,
-      "route": "DB1",
-      "depart": "16:49",
-      "arrive": "16:50",
-      "board": "Decoto Rd & Meyers Dr",
-      "alight": "Decoto Rd & Alvarado-Niles Rd",
-      "last_trip": "18:42"
-    },
-    "countyconnection": {
-      "n": 19,
-      "route": "7",
-      "depart": "17:52",
-      "arrive": "17:53",
-      "board": "Treat Blvd and Jones Rd and Cherry Ln",
-      "alight": "Treat Blvd and Candelero Dr",
-      "last_trip": "21:08"
-    },
-    "tridelta": {
-      "n": 20,
-      "route": "370",
-      "depart": "19:00",
-      "arrive": "19:03",
-      "board": "Antioch BART",
-      "alight": "Hillcrest Ave & Arzate Ln",
-      "last_trip": "24:00"
+    "vacaville": {
+      "n": 13,
+      "route": "3",
+      "depart": "D1 15:01",
+      "arrive": "D1 15:09",
+      "board": "Vacaville",
+      "alight": "Vacaville",
+      "kind": "outback"
     },
     "wheels": {
-      "n": 21,
-      "route": "30R",
-      "depart": "19:58",
-      "arrive": "20:03",
-      "board": "Dublin/Pleasanton BART",
-      "alight": "Dublin Blvd & Dublin Ct WB",
-      "last_trip": "23:05"
+      "n": 14,
+      "route": "70X",
+      "depart": "D1 17:16",
+      "arrive": "D1 17:26",
+      "board": "WalnutCreek",
+      "alight": "PleasantHill",
+      "kind": "ride"
+    },
+    "countyconnection": {
+      "n": 15,
+      "route": "14",
+      "depart": "D1 17:36",
+      "arrive": "D1 17:57",
+      "board": "PleasantHill",
+      "alight": "Concord",
+      "kind": "ride"
+    },
+    "tridelta": {
+      "n": 16,
+      "route": "370",
+      "depart": "D1 18:33",
+      "arrive": "D1 18:42",
+      "board": "Pittsburg",
+      "alight": "Pittsburg",
+      "kind": "outback"
+    },
+    "westcat": {
+      "n": 17,
+      "route": "J",
+      "depart": "D1 21:06",
+      "arrive": "D1 21:44",
+      "board": "Hercules",
+      "alight": "ElCerrito",
+      "kind": "ride"
+    },
+    "actransit": {
+      "n": 18,
+      "route": "72",
+      "depart": "D1 21:52",
+      "arrive": "D1 22:01",
+      "board": "ElCerrito",
+      "alight": "ElCerrito",
+      "kind": "outback"
+    },
+    "bart": {
+      "n": 19,
+      "route": "Blue-S",
+      "depart": "D1 22:39",
+      "arrive": "D1 22:51",
+      "board": "Oakland",
+      "alight": "SF",
+      "kind": "ride"
     },
     "samtrans": {
-      "n": 22,
-      "route": "ECR",
-      "depart": "21:05",
-      "arrive": "21:06",
-      "board": "El Camino Real & Oak Grove Ave-Burlingame",
-      "alight": "El Camino Real & Burlingame Ave",
-      "last_trip": "27:38"
+      "n": 20,
+      "route": "292",
+      "depart": "D1 22:58",
+      "arrive": "D2 00:06",
+      "board": "SF",
+      "alight": "Millbrae",
+      "kind": "ride"
     },
     "caltrain": {
-      "n": 23,
+      "n": 21,
       "route": "Local Weekday",
-      "depart": "21:55",
-      "arrive": "21:58",
-      "board": "Palo Alto Caltrain Station Northbound",
-      "alight": "Menlo Park Caltrain Station Northbound",
-      "last_trip": "23:57"
+      "depart": "D2 00:26",
+      "arrive": "D2 00:54",
+      "board": "Millbrae",
+      "alight": "PaloAlto",
+      "kind": "ride"
     },
     "vta": {
+      "n": 22,
+      "route": "22",
+      "depart": "D2 01:41",
+      "arrive": "D2 01:51",
+      "board": "PaloAlto",
+      "alight": "PaloAlto",
+      "kind": "outback"
+    },
+    "dumbarton": {
+      "n": 23,
+      "route": "DB",
+      "depart": "D2 05:55",
+      "arrive": "D2 06:06",
+      "board": "UnionCity",
+      "alight": "UnionCity",
+      "kind": "outback"
+    },
+    "unioncity": {
       "n": 24,
-      "route": "Rapid 500",
-      "depart": "22:43",
-      "arrive": "22:49",
-      "board": "Santa Clara & 5th",
-      "alight": "San Jose Diridon (Bay 12)",
-      "last_trip": "26:22"
+      "route": "5",
+      "depart": "D2 06:13",
+      "arrive": "D2 06:22",
+      "board": "UnionCity",
+      "alight": "UnionCity",
+      "kind": "outback"
     }
   },
   "schedule_meta": {
     "date": "2026-06-10",
-    "dow": "Wednesday",
-    "start": "05:30",
-    "end": "22:49",
-    "elapsed_h": 17.32
-  }
+    "dow": "Wed (Mon-Thu pattern)",
+    "start": "D1 05:30",
+    "end": "D2 06:22",
+    "elapsed_h": 24.86
+  },
+  "hub_path": [
+    {
+      "role": "qualify",
+      "agency": "Santa Rosa CityBus",
+      "route": "10",
+      "kind": "outback",
+      "from": "SantaRosa",
+      "to": "SantaRosa",
+      "dep": "D1 05:47",
+      "arr": "D1 05:57"
+    },
+    {
+      "role": "qualify",
+      "agency": "SMART",
+      "route": "SMART",
+      "kind": "ride",
+      "from": "SantaRosa",
+      "to": "Petaluma",
+      "dep": "D1 06:10",
+      "arr": "D1 06:35"
+    },
+    {
+      "role": "qualify",
+      "agency": "Sonoma County Transit",
+      "route": "48X",
+      "kind": "outback",
+      "from": "Petaluma",
+      "to": "Petaluma",
+      "dep": "D1 06:45",
+      "arr": "D1 06:54"
+    },
+    {
+      "role": "qualify",
+      "agency": "Petaluma Transit",
+      "route": "2",
+      "kind": "outback",
+      "from": "Petaluma",
+      "to": "Petaluma",
+      "dep": "D1 07:02",
+      "arr": "D1 07:11"
+    },
+    {
+      "role": "connector",
+      "agency": "SMART",
+      "route": "SMART",
+      "kind": "ride",
+      "from": "Petaluma",
+      "to": "SanRafael",
+      "dep": "D1 07:40",
+      "arr": "D1 08:15"
+    },
+    {
+      "role": "qualify",
+      "agency": "Marin Transit",
+      "route": "71",
+      "kind": "ride",
+      "from": "SanRafael",
+      "to": "Larkspur",
+      "dep": "D1 08:30",
+      "arr": "D1 08:34"
+    },
+    {
+      "role": "qualify",
+      "agency": "Golden Gate Ferry",
+      "route": "LSSF",
+      "kind": "ride",
+      "from": "Larkspur",
+      "to": "SF",
+      "dep": "D1 08:40",
+      "arr": "D1 09:15"
+    },
+    {
+      "role": "qualify",
+      "agency": "Golden Gate Transit",
+      "route": "154",
+      "kind": "ride",
+      "from": "SF",
+      "to": "SFCaltrain",
+      "dep": "D1 09:22",
+      "arr": "D1 09:26"
+    },
+    {
+      "role": "qualify",
+      "agency": "Muni",
+      "route": "15",
+      "kind": "ride",
+      "from": "SFCaltrain",
+      "to": "SF",
+      "dep": "D1 09:32",
+      "arr": "D1 09:36"
+    },
+    {
+      "role": "connector",
+      "agency": "BART",
+      "route": "Yellow-N",
+      "kind": "ride",
+      "from": "SF",
+      "to": "Oakland",
+      "dep": "D1 09:43",
+      "arr": "D1 09:55"
+    },
+    {
+      "role": "qualify",
+      "agency": "SF Bay Ferry",
+      "route": "OA",
+      "kind": "ride",
+      "from": "Oakland",
+      "to": "SF",
+      "dep": "D1 10:05",
+      "arr": "D1 10:30"
+    },
+    {
+      "role": "connector",
+      "agency": "BART",
+      "route": "Red-N",
+      "kind": "ride",
+      "from": "SF",
+      "to": "ElCerrito",
+      "dep": "D1 10:36",
+      "arr": "D1 11:08"
+    },
+    {
+      "role": "connector",
+      "agency": "SolTrans",
+      "route": "R",
+      "kind": "ride",
+      "from": "ElCerrito",
+      "to": "Vallejo",
+      "dep": "D1 11:28",
+      "arr": "D1 11:56"
+    },
+    {
+      "role": "qualify",
+      "agency": "Napa Valley VINE",
+      "route": "11X",
+      "kind": "outback",
+      "from": "Vallejo",
+      "to": "Vallejo",
+      "dep": "D1 12:35",
+      "arr": "D1 12:47"
+    },
+    {
+      "role": "qualify",
+      "agency": "SolTrans",
+      "route": "R",
+      "kind": "ride",
+      "from": "Vallejo",
+      "to": "Fairfield",
+      "dep": "D1 13:00",
+      "arr": "D1 13:36"
+    },
+    {
+      "role": "qualify",
+      "agency": "FAST",
+      "route": "3",
+      "kind": "outback",
+      "from": "Fairfield",
+      "to": "Fairfield",
+      "dep": "D1 13:49",
+      "arr": "D1 14:12"
+    },
+    {
+      "role": "connector",
+      "agency": "SolTrans",
+      "route": "B",
+      "kind": "ride",
+      "from": "Fairfield",
+      "to": "Vacaville",
+      "dep": "D1 14:40",
+      "arr": "D1 14:55"
+    },
+    {
+      "role": "qualify",
+      "agency": "Vacaville City Coach",
+      "route": "3",
+      "kind": "outback",
+      "from": "Vacaville",
+      "to": "Vacaville",
+      "dep": "D1 15:01",
+      "arr": "D1 15:09"
+    },
+    {
+      "role": "connector",
+      "agency": "SolTrans",
+      "route": "B",
+      "kind": "ride",
+      "from": "Vacaville",
+      "to": "WalnutCreek",
+      "dep": "D1 15:52",
+      "arr": "D1 17:02"
+    },
+    {
+      "role": "qualify",
+      "agency": "Wheels (LAVTA)",
+      "route": "70X",
+      "kind": "ride",
+      "from": "WalnutCreek",
+      "to": "PleasantHill",
+      "dep": "D1 17:16",
+      "arr": "D1 17:26"
+    },
+    {
+      "role": "qualify",
+      "agency": "County Connection",
+      "route": "14",
+      "kind": "ride",
+      "from": "PleasantHill",
+      "to": "Concord",
+      "dep": "D1 17:36",
+      "arr": "D1 17:57"
+    },
+    {
+      "role": "connector",
+      "agency": "BART",
+      "route": "Yellow-N",
+      "kind": "ride",
+      "from": "Concord",
+      "to": "Pittsburg",
+      "dep": "D1 18:06",
+      "arr": "D1 18:27"
+    },
+    {
+      "role": "qualify",
+      "agency": "Tri Delta Transit",
+      "route": "370",
+      "kind": "outback",
+      "from": "Pittsburg",
+      "to": "Pittsburg",
+      "dep": "D1 18:33",
+      "arr": "D1 18:42"
+    },
+    {
+      "role": "connector",
+      "agency": "BART",
+      "route": "Yellow-S",
+      "kind": "ride",
+      "from": "Pittsburg",
+      "to": "Oakland",
+      "dep": "D1 18:55",
+      "arr": "D1 19:45"
+    },
+    {
+      "role": "connector",
+      "agency": "BART",
+      "route": "Red-N",
+      "kind": "ride",
+      "from": "Oakland",
+      "to": "ElCerrito",
+      "dep": "D1 19:51",
+      "arr": "D1 20:08"
+    },
+    {
+      "role": "connector",
+      "agency": "WestCAT",
+      "route": "J",
+      "kind": "ride",
+      "from": "ElCerrito",
+      "to": "Hercules",
+      "dep": "D1 20:14",
+      "arr": "D1 20:44"
+    },
+    {
+      "role": "qualify",
+      "agency": "WestCAT",
+      "route": "J",
+      "kind": "ride",
+      "from": "Hercules",
+      "to": "ElCerrito",
+      "dep": "D1 21:06",
+      "arr": "D1 21:44"
+    },
+    {
+      "role": "qualify",
+      "agency": "AC Transit",
+      "route": "72",
+      "kind": "outback",
+      "from": "ElCerrito",
+      "to": "ElCerrito",
+      "dep": "D1 21:52",
+      "arr": "D1 22:01"
+    },
+    {
+      "role": "connector",
+      "agency": "BART",
+      "route": "Orange-S",
+      "kind": "ride",
+      "from": "ElCerrito",
+      "to": "Oakland",
+      "dep": "D1 22:09",
+      "arr": "D1 22:29"
+    },
+    {
+      "role": "qualify",
+      "agency": "BART",
+      "route": "Blue-S",
+      "kind": "ride",
+      "from": "Oakland",
+      "to": "SF",
+      "dep": "D1 22:39",
+      "arr": "D1 22:51"
+    },
+    {
+      "role": "qualify",
+      "agency": "SamTrans",
+      "route": "292",
+      "kind": "ride",
+      "from": "SF",
+      "to": "Millbrae",
+      "dep": "D1 22:58",
+      "arr": "D2 00:06"
+    },
+    {
+      "role": "qualify",
+      "agency": "Caltrain",
+      "route": "Local Weekday",
+      "kind": "ride",
+      "from": "Millbrae",
+      "to": "PaloAlto",
+      "dep": "D2 00:26",
+      "arr": "D2 00:54"
+    },
+    {
+      "role": "qualify",
+      "agency": "VTA",
+      "route": "22",
+      "kind": "outback",
+      "from": "PaloAlto",
+      "to": "PaloAlto",
+      "dep": "D2 01:41",
+      "arr": "D2 01:51"
+    },
+    {
+      "role": "connector",
+      "agency": "SamTrans",
+      "route": "397",
+      "kind": "ride",
+      "from": "PaloAlto",
+      "to": "SF",
+      "dep": "D2 02:05",
+      "arr": "D2 04:09"
+    },
+    {
+      "role": "connector",
+      "agency": "AC Transit",
+      "route": "800",
+      "kind": "ride",
+      "from": "SF",
+      "to": "Oakland",
+      "dep": "D2 04:39",
+      "arr": "D2 05:01"
+    },
+    {
+      "role": "connector",
+      "agency": "BART",
+      "route": "Orange-S",
+      "kind": "ride",
+      "from": "Oakland",
+      "to": "UnionCity",
+      "dep": "D2 05:08",
+      "arr": "D2 05:42"
+    },
+    {
+      "role": "qualify",
+      "agency": "Dumbarton Express",
+      "route": "DB",
+      "kind": "outback",
+      "from": "UnionCity",
+      "to": "UnionCity",
+      "dep": "D2 05:55",
+      "arr": "D2 06:06"
+    },
+    {
+      "role": "qualify",
+      "agency": "Union City Transit",
+      "route": "5",
+      "kind": "outback",
+      "from": "UnionCity",
+      "to": "UnionCity",
+      "dep": "D2 06:13",
+      "arr": "D2 06:22"
+    }
+  ]
 }
