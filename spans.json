@@ -1,0 +1,122 @@
+{
+ "santarosa": {
+  "first": "05:30",
+  "last": "19:45",
+  "board": "Transit Mall North Bays"
+ },
+ "smart": {
+  "first": "06:08",
+  "last": "22:40",
+  "board": "SMART Petaluma Downtown"
+ },
+ "petaluma": {
+  "first": "06:30",
+  "last": "20:00",
+  "board": "Safeway Eastside Transit Center (Washington Square)"
+ },
+ "sonomacounty": {
+  "first": "06:15",
+  "last": "21:10",
+  "board": "Sonoma Plaza"
+ },
+ "vine": {
+  "first": "05:10",
+  "last": "21:27",
+  "board": "Soscol Gateway Transit Ctr"
+ },
+ "vacaville": {
+  "first": "06:54",
+  "last": "18:54",
+  "board": "Vacaville Transit Plaza"
+ },
+ "fast": {
+  "first": "06:00",
+  "last": "19:00",
+  "board": "Fairfield Transportation Center"
+ },
+ "soltrans": {
+  "first": "04:22",
+  "last": "23:32",
+  "board": "Vallejo Transit Center (VTC West)"
+ },
+ "westcat": {
+  "first": "04:24",
+  "last": "22:58",
+  "board": "Hercules Transit Center"
+ },
+ "ggtransit": {
+  "first": "05:05",
+  "last": "23:30",
+  "board": "San Rafael Transit Center-Platform A"
+ },
+ "marin": {
+  "first": "05:18",
+  "last": "26:23",
+  "board": "3rd St & Grand Ave"
+ },
+ "ggferry": {
+  "first": "05:45",
+  "last": "19:15",
+  "board": "Larkspur"
+ },
+ "muni": {
+  "first": "04:44",
+  "last": "29:50",
+  "board": "Beale St & Mission St"
+ },
+ "sfbayferry": {
+  "first": "06:55",
+  "last": "22:30",
+  "board": "San Francisco Ferry Building Gate F"
+ },
+ "bart": {
+  "first": "05:08",
+  "last": "25:03",
+  "board": "West Oakland"
+ },
+ "actransit": {
+  "first": "00:34",
+  "last": "26:04",
+  "board": "Broadway & 17th St (19th St BART)"
+ },
+ "countyconnection": {
+  "first": "06:02",
+  "last": "21:08",
+  "board": "Treat Blvd and Jones Rd and Cherry Ln"
+ },
+ "tridelta": {
+  "first": "04:00",
+  "last": "24:00",
+  "board": "Antioch BART"
+ },
+ "wheels": {
+  "first": "04:57",
+  "last": "23:05",
+  "board": "Dublin/Pleasanton BART"
+ },
+ "unioncity": {
+  "first": "04:42",
+  "last": "22:40",
+  "board": "Decoto Rd & Union Square"
+ },
+ "dumbarton": {
+  "first": "05:21",
+  "last": "18:42",
+  "board": "Decoto Rd & Meyers Dr"
+ },
+ "samtrans": {
+  "first": "04:38",
+  "last": "27:38",
+  "board": "El Camino Real & Oak Grove Ave-Burlingame"
+ },
+ "caltrain": {
+  "first": "05:10",
+  "last": "23:57",
+  "board": "Palo Alto Caltrain Station Northbound"
+ },
+ "vta": {
+  "first": "04:33",
+  "last": "26:22",
+  "board": "Santa Clara & 5th"
+ }
+}

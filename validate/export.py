@@ -47,4 +47,8 @@ for i,l in enumerate(legs,1):
        'arrive':hhmm(l['alight_time']),'last_trip':hhmm(l['last_board']),
        'wait_to_next_min':None if l['wait_next'] is None else int(round(l['wait_next']))})
 json.dump(out,open('../itinerary.json','w'),indent=2)
-print(json.dumps(out,indent=1))
+# per-agency service spans (boarding-hub-specific) for the PDF
+spans={ag:{'first':hhmm(FIRSTBOARD[ag]),'last':hhmm(LASTBOARD[ag]),
+           'board':DB[ag]['board_name']} for ag in DB}
+json.dump(spans,open('../spans.json','w'),indent=1)
+print("wrote ../itinerary.json and ../spans.json")
